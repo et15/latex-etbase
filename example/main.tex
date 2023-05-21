@@ -1,0 +1,78 @@
+% requires XeLaTeX or LuaLaTeX
+\documentclass[
+	a4paper,
+	12pt,
+%	titlepage,
+%	final,
+]{article}
+
+% === PACKAGES ===
+\usepackage[
+	math,
+	bib,
+%	language=ngerman,
+%	datestyle=ddmmyyyy,
+	template=report,
+%	secnewpage,
+	compiletime,
+%	titleauthorfoot,
+%	drafttools,
+]{etbase}
+% === PROPERTIES ===
+\title{Report xyz}
+\author{Erik Thiel}
+%\def\keywords{}
+\hypersetup{									% PDF properties
+  pdftitle    = {\thetitle},
+  pdfauthor   = {\theauthor}
+%  pdfkeywords = {\keywords},
+%  pdfinfo={}
+}
+% === LAYOUT ===
+% === BIBLIOGRAPHY ===
+\addbibresource{references.bib}
+
+
+% +--------------+
+% |   DOCUMENT   |
+% +--------------+
+\begin{document}
+
+
+\maketitle
+
+
+% === ABSTRACT ===
+%\begin{abstract}
+%    \input{REPORT_abstract}
+%\end{abstract}
+
+
+% === TABLE of CONTENT (TOC) ===
+\tableofcontents
+\clearpage
+
+
+% === CONTENT ===
+\input{REPORT}
+
+
+\clearpage
+\sectiondisablepagebreak
+
+% LIST of FIGURES & TABLES
+\listoffigures
+\listoftables
+
+% REFERENCES
+\clearpage
+\printbibliography[
+	heading=bibintoc,
+%	title={Bibliography}
+]
+
+% TODOs
+\clearpage
+\listoftodos
+
+\end{document}
