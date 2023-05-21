@@ -1,0 +1,95 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{etmath}[2023/05/22 Eriks LaTeX Math tools]
+
+
+
+
+% +---------------------+
+% |   PACKAGE IMPORTS   |
+% +---------------------+
+
+\RequirePackage{mathtools}							% must have, includes amsmath
+\RequirePackage{amsfonts}
+\RequirePackage{amssymb}		
+\RequirePackage{siunitx}							% implements \SI for typsetting numbers uniformly and with units
+\RequirePackage[arrowdel]{physics}					% implements common physical terms and symbols
+\RequirePackage[a]{esvect}							% better vector arrows with automatic width
+
+
+
+
+% +--------------+
+% |   THEOREMS   |
+% +--------------+
+\ifet@theorems
+	\RequirePackage{amsthm}							% working with theorems
+	\RequirePackage{thmtools}						% working with theorems
+\fi
+\ifet@theorempresets
+	\theoremstyle{definition}
+	\newtheorem{definition}{Definition}[section]
+	
+	\theoremstyle{plain}
+	
+	\theoremstyle{remark}
+\fi
+
+
+
+
+% +---------------+
+% |   OPERATORS   |
+% +---------------+
+\let\C\relax										% \C is defined by hyperref, therefor it needs to unset
+\DeclareMathOperator{\R}{\mathbb{R}}
+\DeclareMathOperator{\C}{\mathbb{C}}
+\DeclareMathOperator{\Z}{\mathbb{Z}}
+\DeclareMathOperator{\N}{\mathbb{N}}
+\DeclareMathOperator{\Q}{\mathbb{Q}}
+
+\DeclareMathOperator{\bO}{\mathcal{O}}
+\DeclarePairedDelimiterXPP\BigO[1]{\mathcal{O}}{(}{)}{}{#1}
+
+\if\et@qedsymbol\relax\else							% qed symbol
+	\renewcommand\qedsymbol{\et@qedsymbol}
+\fi
+
+
+
+
+% +-----------+
+% |   UNITS   |
+% +-----------+
+\sisetup{
+	locale = DE, 
+	separate-uncertainty
+}
+
+
+
+
+% +---------------+
+% |   SHORTCUTS   |
+% +---------------+
+
+% === DIFFERENTIALS ===
+\newcommand*\diff{\mathop{}\!\mathrm{d}}
+\newcommand*\Diff[1]{\mathop{}\!\mathrm{d^#1}}
+\newcommand*{\dtod}[2]{\frac{\diff#1}{\diff#2}}
+\newcommand*{\dtodn}[3]{\frac{\diff^#3#1}{\diff#2^#3}}
+\newcommand*{\deltodel}[2]{\frac{\partial#1}{\partial#2}}
+\newcommand*{\deltodeln}[3]{\frac{\partial^#3#1}{\partial#2^#3}}
+
+
+% === SUMS & INTEGRALS ===
+\newcommand*{\intlim}[2]{\int\limits_{#1}^{#2}}
+\newcommand*{\sumlim}[2]{\sum\limits_{#1}^{#2}}
+
+\newcommand*{\intinfty}{\intlim{-\infty}{\infty}}
+\newcommand*{\intinftyd}[1]{\intlim{-\infty}{\infty} \diff #1}
+\newcommand*{\sumtoinfty}[2][0]{\sumlim{#2 = #1}{\infty}}
+
+
+% === VECTORS ===
+\newcommand*{\vectwo}[2]{\begin{pmatrix} #1 \\ #2 \end{pmatrix}}
+\newcommand*{\vecthree}[3]{\begin{pmatrix} #1 \\ #2 \\ #3 \end{pmatrix}}

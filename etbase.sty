@@ -1,0 +1,234 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{etbase}[2023/05/22 Eriks LaTeX base package]
+
+
+
+
+% +----------------------------+
+% |   REQUIRE XeTeX or LuTeX   |
+% +----------------------------+
+
+\RequirePackage{iftex}
+\ifxetex\else
+	\ifluatex\else
+		\PackageError{ettmplbase}{XeTeX or LuTeX is required}{Use XeTeX or LuaTex as engine to compile this package.}
+		\newlinechar 64\relax
+		\errorcontextlines -1\relax
+		\immediate\write20{@
+		****************************************************@
+		* XeTeX or LuTeX is required to compile et packages.@
+		* Sorry!@
+		****************************************************}%
+		\batchmode\read -1 to \@tempa
+\fi\fi
+
+
+
+
+% +-------------+
+% |   OPTIONS   |
+% +-------------+
+
+\RequirePackage{kvoptions}							% provides key-value-options
+\SetupKeyvalOptions{
+	family = et,
+	prefix = et@
+}
+
+
+% === LANGUAGE ====
+\DeclareStringOption[english]{language}
+\DeclareStringOption[ddmmyyyy]{datestyle}
+\DeclareStringOption[.]{datesep}
+
+% === REFERENCING ===
+\DeclareBoolOption{bib}
+\DeclareStringOption[biber]{bibbackend}
+\DeclareStringOption[ieee]{bibstyle}
+
+% === MATH ===
+\DeclareBoolOption[true]{math}
+\DeclareBoolOption{theorems}
+\DeclareBoolOption{theorempresets}
+\DeclareStringOption{qedsymbol}
+
+% === TEMPLATE ===
+\DeclareStringOption{template}
+
+% === LAYOUT ===
+\DeclareStringOption[a4paper]{papersize}
+\DeclareBoolOption{secnewpage}
+
+% === PREDEFINED PACKAGE SETS ===
+\DeclareBoolOption{pkgsFigures}
+\DeclareBoolOption{pkgsTables}
+
+% === MISC ===
+\DeclareBoolOption{drafttools}
+\DeclareBoolOption{compiletime}
+\DeclareBoolOption{titleauthorfoot}
+\DeclareStringOption{watermark}
+
+
+
+
+% +---------------------+
+% |   PROCESS OPTIONS   |
+% +---------------------+
+\ProcessKeyvalOptions*
+
+
+
+
+% +---------------------+
+% |   PACKAGE IMPORTS   |
+% +---------------------+
+
+% === LANGUAGE ===
+\RequirePackage[\et@language]{babel}				% set language, default english
+
+
+% === DATETIME ===
+\RequirePackage{datetime2}
+\DTMsetstyle{\et@datestyle}
+\DTMsetup{datesep=\et@datesep}
+
+
+% === MATH ===
+\ifet@math
+	\RequirePackage{etmath}
+\fi
+
+
+% === REFERENCING ===
+\ifet@bib
+	\RequirePackage[
+		backend=\et@bibbackend,
+		style=\et@bibstyle
+	]{biblatex}
+\fi
+
+
+% === LAYOUT ===
+\RequirePackage{geometry}							% set page layout
+\geometry{
+    \et@papersize,
+    left   = 25mm,
+    right  = 25mm,
+    top    = 20mm,
+    bottom = 20mm
+}
+%\setlength\parindent{0pt}
+\setlength\marginparwidth{2cm}
+\RequirePackage{titling}							% controls \maketitle. provides /thetitle, \theauthor, \thedate.
+
+% whether section starts a new page
+% providing macros to enabe and disable pagebreak
+\let\sectionoriginal\section
+\newcommand\sectionenablepagebreak{\renewcommand\section\sectionoriginal}
+\newcommand\sectiondisablepagebreak{\renewcommand{\section}{\clearpage\sectionoriginal}}
+\ifet@secnewpage
+	\sectionenablepagebreak
+\fi
+
+
+% === ETs TEMPLATE ===
+% loads ets templates if exists (error if not)
+\if\et@template\relax\else
+	\IfFileExists{
+		ettmpl\et@template.sty
+	}{
+		\RequirePackage{ettmpl\et@template}
+	}{
+		\PackageError{ettmplbase}{Requested template `\et@template' (ettmpl\et@template.sty) cannot be found}{Check the option `template'. No sty-file could be found.}
+	}
+\fi
+
+
+% === WATERMARK ===
+\if\et@watermark\relax\else							% watermark
+	\RequirePackage[text=\et@watermark]{draftwatermark}
+\fi
+
+\ifet@compiletime									% compile time mark
+	\RequirePackage{eso-pic}
+	\RequirePackage{xcolor}
+	\RequirePackage{rotating}
+	\AddToShipoutPictureFG{
+		\put(8mm, 0){
+			\begin{turn}{90}
+				\begin{minipage}{\paperheight}
+					\centering\scriptsize\color{gray}
+					compiled 
+					\DTMtoday{} \DTMcurrenttime{} 
+					\ifluatex\DTMcurrentzone{}\fi
+				\end{minipage}
+			\end{turn}
+		}
+	}
+\fi
+\ifet@titleauthorfoot								% note with title and author
+	\RequirePackage{eso-pic}
+	\RequirePackage{xcolor}
+	\RequirePackage{rotating}
+	\AddToShipoutPictureFG{
+		\put(2mm, 2mm){
+			\begin{minipage}{\pagewidth-4mm}
+				\centering\scriptsize\color{gray}
+				\thetitle{} %\\
+				by \theauthor{}
+			\end{minipage}
+		}
+	}
+\fi
+
+
+% === PACKAGE SETS ===
+\ifet@pkgsFigures
+	\RequirePackage{graphicx}
+	\RequirePackage{wrapfig}
+	\RequirePackage{caption}
+	\RequirePackage{subcaption}
+	\RequirePackage{float}							% improves floating and implements `H'
+\fi
+\ifet@pkgsTables
+	\RequirePackage{booktabs}						% 
+	\RequirePackage{tabularx}						% 
+	\RequirePackage{multirow}						% connecting cells
+\fi
+
+
+% === TOOLS ===
+\ifet@drafttools
+	\RequirePackage{comment}						% implements env comment
+	\RequirePackage[								% todo notes in colored boxes
+		colorinlistoftodos,
+		obeyFinal
+	]{todonotes}
+\fi
+
+
+% === FONT & TYPESETTING ===
+\RequirePackage{csquotes}							% typsetting quotes
+%\RequirePackage{microtype}
+%\RequirePackage{fontspec}
+
+
+% === HYPERREF ===
+\RequirePackage[
+	bookmarks=true,
+	colorlinks=true
+]{hyperref}
+\RequirePackage{cleveref}
+\RequirePackage[all]{hypcap}
+\RequirePackage{bookmark}
+
+
+
+
+% +------------+
+% |   MACROS   |
+% +------------+
+
+% === SHORTCUTS ===
+\newcommand{\element}[3][]{\rlap{\textsubscript{#1}}\textsuperscript{#2}#3}

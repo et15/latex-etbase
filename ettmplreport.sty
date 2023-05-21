@@ -1,0 +1,32 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ettmplreport}[2023/05/22 Eriks LaTeX Template for Reports]
+
+
+% === PREREQUISITS ===
+\@ifpackageloaded{etbase}{}{
+	\PackageError{ettmplreport}{Template base has not been loaded}{load this template with the template option from `etbase'.}
+}
+
+
+% === MATH ===
+\RequirePackage{textgreek}							% write greek letters outside of math env, e.g. with \textalpha
+
+
+% === CODING ===
+%\RequirePackage{pythonhighlight}
+
+
+% === LAYOUT ===
+\RequirePackage[shortlabels]{enumitem}						% more options for lists
+\RequirePackage[nottoc]{tocbibind}						% adds list of figures and tables to TOC
+
+
+% === FIGURES ===
+\et@pkgsFigurestrue								% imports graphicx, wrapfig, caption, subcaption, float
+
+
+% === TABLES ===
+\et@pkgsTablestrue								% imports booktab, tabularx, multirow
+
+
+% === TOOLS ===
