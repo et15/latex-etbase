@@ -1,0 +1,29 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ettmplbeamer}[2023/06/22 Eriks LaTeX Template for Presentations]
+
+
+% === PREREQUISITS ===
+\@ifpackageloaded{etbase}{}{
+	\PackageError{ettmplbeamer}{Template base has not been loaded}{load this template with the template option from `etbase'.}
+}
+
+
+% === MATH ===
+\RequirePackage{textgreek}							% write greek letters outside of math env, e.g. with \textalpha
+
+
+% === BEAMER ===
+\beamertemplatenavigationsymbolsempty
+
+
+% === LAYOUT ===
+\RequirePackage[shortlabels]{enumitem}						% more options for lists
+\RequirePackage[nottoc]{tocbibind}						% adds list of figures and tables to TOC
+
+
+% === FIGURES ===
+\et@pkgsFigurestrue								% imports graphicx, wrapfig, caption, subcaption, float
+\captionsetup[figure]{labelformat=empty}
+
+
+% === TOOLS ===
