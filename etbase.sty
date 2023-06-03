@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{etbase}[2023/05/22 Eriks LaTeX base package]
+\ProvidesPackage{etbase}[2023/06/03 Eriks LaTeX base package]
 
 
 
@@ -68,6 +68,7 @@
 \DeclareBoolOption{compiletime}
 \DeclareBoolOption{titleauthorfoot}
 \DeclareStringOption{watermark}
+\DeclareStringOption{watermarkscale}
 
 
 
@@ -148,6 +149,9 @@
 % === WATERMARK ===
 \if\et@watermark\relax\else							% watermark
 	\RequirePackage[text=\et@watermark]{draftwatermark}
+	\if\et@watermarkscale\relax\else
+		\SetWatermarkScale{\et@watermarkscale}
+	\fi
 \fi
 
 \ifet@compiletime									% compile time mark
@@ -159,8 +163,8 @@
 			\begin{turn}{90}
 				\begin{minipage}{\paperheight}
 					\centering\scriptsize\color{gray}
-					compiled 
-					\DTMtoday{} \DTMcurrenttime{} 
+					compiled
+					\DTMtoday{} \DTMcurrenttime{}
 					\ifluatex\DTMcurrentzone{}\fi
 				\end{minipage}
 			\end{turn}
@@ -192,8 +196,8 @@
 	\RequirePackage{float}							% improves floating and implements `H'
 \fi
 \ifet@pkgsTables
-	\RequirePackage{booktabs}						% 
-	\RequirePackage{tabularx}						% 
+	\RequirePackage{booktabs}						%
+	\RequirePackage{tabularx}						%
 	\RequirePackage{multirow}						% connecting cells
 \fi
 
