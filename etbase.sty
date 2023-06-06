@@ -111,17 +111,22 @@
 
 
 % === LAYOUT ===
-\RequirePackage{geometry}							% set page layout
-\geometry{
-    \et@papersize,
-    left   = 25mm,
-    right  = 25mm,
-    top    = 20mm,
-    bottom = 20mm
+\@ifclassloaded{beamer}
+{\relax}
+{
+	\RequirePackage{geometry}							% set page layout
+	\geometry{
+		\et@papersize,
+		left   = 25mm,
+		right  = 25mm,
+		top    = 20mm,
+		bottom = 20mm
+	}
+	%\setlength\parindent{0pt}
+	\setlength\marginparwidth{2cm}
+	\RequirePackage{titling}							% controls \maketitle. provides /thetitle, \theauthor, \thedate.
 }
-%\setlength\parindent{0pt}
-\setlength\marginparwidth{2cm}
-\RequirePackage{titling}							% controls \maketitle. provides /thetitle, \theauthor, \thedate.
+
 
 % whether section starts a new page
 % providing macros to enabe and disable pagebreak
@@ -172,16 +177,18 @@
 	}
 \fi
 \ifet@titleauthorfoot								% note with title and author
-	\RequirePackage{eso-pic}
-	\RequirePackage{xcolor}
-	\RequirePackage{rotating}
-	\AddToShipoutPictureFG{
-		\put(2mm, 2mm){
-			\begin{minipage}{\pagewidth-4mm}
-				\centering\scriptsize\color{gray}
-				\thetitle{} %\\
-				by \theauthor{}
-			\end{minipage}
+	\@ifclassloaded{beamer}{}{						% only if class is not beamer
+		\RequirePackage{eso-pic}
+		\RequirePackage{xcolor}
+		\RequirePackage{rotating}
+		\AddToShipoutPictureFG{
+			\put(2mm, 2mm){
+				\begin{minipage}{\pagewidth-4mm}
+					\centering\scriptsize\color{gray}
+					\thetitle{} %\\
+					by \theauthor{}
+				\end{minipage}
+			}
 		}
 	}
 \fi
@@ -215,16 +222,18 @@
 % === FONT & TYPESETTING ===
 \RequirePackage{csquotes}							% typsetting quotes
 %\RequirePackage{microtype}
-%\RequirePackage{fontspec}
+\RequirePackage{fontspec}
 
 
 % === HYPERREF ===
-\RequirePackage[
-	bookmarks=true,
-	colorlinks=true
-]{hyperref}
+\@ifclassloaded{beamer}{}{							% only load hyperŕef when class is not beamer (otherwise implicit in class)
+	\RequirePackage[
+		bookmarks=true,
+		colorlinks=true,
+	]{hyperref}
+	\RequirePackage[all]{hypcap}
+}
 \RequirePackage{cleveref}
-\RequirePackage[all]{hypcap}
 \RequirePackage{bookmark}
 
 

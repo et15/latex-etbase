@@ -17,13 +17,14 @@
 
 
 % === LAYOUT ===
-\RequirePackage[shortlabels]{enumitem}						% more options for lists
-\RequirePackage[nottoc]{tocbibind}						% adds list of figures and tables to TOC
+%\RequirePackage[nottoc]{tocbibind}						% adds list of figures and tables to TOC
 
 
 % === FIGURES ===
 \et@pkgsFigurestrue								% imports graphicx, wrapfig, caption, subcaption, float
-\captionsetup[figure]{labelformat=empty}
+\AtBeginDocument{
+	\captionsetup[figure]{labelformat=empty}
+}
 
 
 % === TOOLS ===
