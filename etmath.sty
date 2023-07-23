@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{etmath}[2023/05/22 Eriks LaTeX Math tools]
+\ProvidesPackage{etmath}[2023/07/24 Eriks LaTeX Math tools]
 
 
 
@@ -83,6 +83,7 @@
 
 % === SUMS & INTEGRALS ===
 \newcommand*{\intlim}[2]{\int\limits_{#1}^{#2}}
+\newcommand*{\intlimd}[3]{\int\limits_{#1}^{#2} \diff #3}
 \newcommand*{\sumlim}[2]{\sum\limits_{#1}^{#2}}
 
 \newcommand*{\intinfty}{\intlim{-\infty}{\infty}}
