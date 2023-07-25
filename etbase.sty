@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{etbase}[2023/07/24 Eriks LaTeX base package]
+\ProvidesPackage{etbase}[2023/07/25 Eriks LaTeX base package]
 
 
 
@@ -95,21 +95,6 @@
 \DTMsetup{datesep=\et@datesep}
 
 
-% === MATH ===
-\ifet@math
-	\RequirePackage{etmath}
-\fi
-
-
-% === REFERENCING ===
-\ifet@bib
-	\RequirePackage[
-		backend=\et@bibbackend,
-		style=\et@bibstyle
-	]{biblatex}
-\fi
-
-
 % === LAYOUT ===
 \@ifclassloaded{beamer}
 {\relax}
@@ -148,6 +133,36 @@
 	}{
 		\PackageError{ettmplbase}{Requested template `\et@template' (ettmpl\et@template.sty) cannot be found}{Check the option `template'. No sty-file could be found.}
 	}
+\fi
+
+
+% === PACKAGE SETS ===
+\ifet@pkgsFigures
+	\RequirePackage{graphicx}
+	\RequirePackage{wrapfig2}
+	\RequirePackage{caption}
+	\RequirePackage{subcaption}
+	\RequirePackage{float}							% improves floating and implements `H'
+\fi
+\ifet@pkgsTables
+	\RequirePackage{booktabs}						%
+	\RequirePackage{tabularx}						%
+	\RequirePackage{multirow}						% connecting cells
+\fi
+
+
+% === MATH ===
+\ifet@math
+	\RequirePackage{etmath}
+\fi
+
+
+% === REFERENCING ===
+\ifet@bib
+	\RequirePackage[
+		backend=\et@bibbackend,
+		style=\et@bibstyle
+	]{biblatex}
 \fi
 
 
@@ -191,21 +206,6 @@
 			}
 		}
 	}
-\fi
-
-
-% === PACKAGE SETS ===
-\ifet@pkgsFigures
-	\RequirePackage{graphicx}
-	\RequirePackage{wrapfig}
-	\RequirePackage{caption}
-	\RequirePackage{subcaption}
-	\RequirePackage{float}							% improves floating and implements `H'
-\fi
-\ifet@pkgsTables
-	\RequirePackage{booktabs}						%
-	\RequirePackage{tabularx}						%
-	\RequirePackage{multirow}						% connecting cells
 \fi
 
 
