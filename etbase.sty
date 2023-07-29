@@ -11,7 +11,7 @@
 \RequirePackage{iftex}
 \ifxetex\else
 	\ifluatex\else
-		\PackageError{ettmplbase}{XeTeX or LuTeX is required}{Use XeTeX or LuaTex as engine to compile this package.}
+		\PackageError{etbase}{XeTeX or LuTeX is required}{Use XeTeX or LuaTex as engine to compile this package.}
 		\newlinechar 64\relax
 		\errorcontextlines -1\relax
 		\immediate\write20{@
