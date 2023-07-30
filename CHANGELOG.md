@@ -1,3 +1,26 @@
+## v1.1.0 (2023-07-30)
+
+### Feat
+
+- **tmplreport**: add caption style: hang
+- **math**: add option for vector style of esvect package
+- **math**: changes for siunitx
+- **math**: add `\intlimd`
+- **base**: add `\defaultfontfeatures{Ligatures=TeX}`
+- **project**: make package ready to be used with beamer class and add template
+- **tmplbeamer**: add template beamer
+- **base**: add watermarkscale option
+
+### Fix
+
+- **base**: fix package name in error message
+
+### Refactor
+
+- **math**: beautiy corrections in code (sort N, Z, Q, R, ...)
+- **base**: change pckg wrapfig to wrapfig2
+- **math**: set option math to false by default
+
 ## v1.0.0 (2023-07-30)
 
 ### Feat
