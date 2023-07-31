@@ -61,18 +61,25 @@
 % |   UNITS   |
 % +-----------+
 
-% fix conflict with physics package (\qty)
-\AtBeginDocument{\NewCommandCopy\ab\qty}  % assign physics \qty to \ab (automatic bracing)
-\AtBeginDocument{\RenewCommandCopy\qty\SI}  % assign siunitx \qty=\SI to \qty
 % siunitx setup
 \sisetup{
 	locale = DE,
 	separate-uncertainty
 }
+
 % custom units
 \DeclareSIUnit\year{yr}
 \DeclareSIUnit\lightyear{lyr}
 \DeclareSIUnit\parsec{pc}
+
+% fix conflict with physics package (\qty)
+\AtBeginDocument{\NewCommandCopy\ab\qty}  % assign physics \qty to \ab (automatic bracing)
+\AtBeginDocument{\RenewCommandCopy\qty\SI}  % assign siunitx \qty=\SI to \qty
+
+% surpress warning regarding physics package
+\ExplSyntaxOn
+\msg_redirect_name:nnn { siunitx } { physics-pkg } { none }
+\ExplSyntaxOff
 
 
 
