@@ -62,7 +62,7 @@
 % +-----------+
 
 % fix conflict with physics package (\qty)
-\AtBeginDocument{\RenewCommandCopy\ab\qty}  % assign physics \qty to \ab (automatic bracing)
+\AtBeginDocument{\NewCommandCopy\ab\qty}  % assign physics \qty to \ab (automatic bracing)
 \AtBeginDocument{\RenewCommandCopy\qty\SI}  % assign siunitx \qty=\SI to \qty
 % siunitx setup
 \sisetup{
