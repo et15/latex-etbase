@@ -1,3 +1,11 @@
+## v1.1.1 (2023-07-31)
+
+### Fix
+
+- **math**: supress siunitx warning regarding physics package
+- **math**: remove option `silocale` for siunitx due to error
+- **math**: comand `\ab` is new not renewed
+
 ## v1.1.0 (2023-07-30)
 
 ### Feat
