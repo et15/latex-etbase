@@ -198,7 +198,7 @@
 		\RequirePackage{rotating}
 		\AddToShipoutPictureFG{
 			\put(2mm, 2mm){
-				\begin{minipage}{\pagewidth-4mm}
+				\begin{minipage}{\paperwidth-4mm}
 					\centering\scriptsize\color{gray}
 					\thetitle{} %\\
 					by \theauthor{}
@@ -212,7 +212,7 @@
 % === TOOLS ===
 \ifet@drafttools
 	\RequirePackage{comment}						% implements env comment
-	\RequirePackage[								% todo notes in colored boxes
+	\RequirePackage[								% to do notes in colored boxes
 		colorinlistoftodos,
 		obeyFinal
 	]{todonotes}
