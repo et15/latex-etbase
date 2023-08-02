@@ -147,12 +147,6 @@
 	\RequirePackage{float}							% improves floating and implements `H'
 	
 	\ifet@bib										% provide \captionsource and \figurecite (defaults to \autocite)
-	% from @egreg, edited (https://tex.stackexchange.com/a/251299/298916)
-<<<<<<< HEAD
-		\NewCommandCopy\figurecite\autocite			% can be replaced in document e.g. with \parencite
-		\NewDocumentCommand{\captionsource@format}{m}{
-			\unskip\ (Source:~\figurecite{#1})
-=======
 		\newcommand\figurecite\autocite				% can be replaced in document e.g. with \parencite
 		\NewDocumentCommand{\captionsource@format}{oom}{
 			\unskip\ (Source:~\IfNoValueTF{#1}
@@ -160,15 +154,14 @@
 			{\IfNoValueTF{#2}
 			{\figurecite[#1]{#3}}
 			{\figurecite[#1][#2]{#3}}})
->>>>>>> be23223 (fix(base): define `\figurecite` with `\newcommand`)
 		}
-		\NewDocumentCommand{\captionsource}{omm}{
-			\IfNoValueTF{#1}
-			{% no leading optional argument
-				\caption[#2]{#2\captionsource@format{#3}}
-			}
-			{% leading optional argument
-				\caption[#1]{#2\captionsource@format{#3}}
+		\NewDocumentCommand{\captionsource}{omoom}{
+			\caption[\IfNoValueTF{#1}{#2}{#1}]{#2\IfNoValueTF{#3}
+				{\captionsource@format{#5}}
+				{\IfNoValueTF{#4}
+					{\captionsource@format[#3]{#5}}
+					{\captionsource@format[#3][#4]{#5}}
+				}
 			}
 		}
 	\fi
