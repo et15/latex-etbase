@@ -1,3 +1,20 @@
+## v1.2.0 (2023-08-02)
+
+### Feat
+
+- **base**: change definition of `\captionsource\` and implement optional arguments to be passed to cite command
+- **base**: add `\captionsource` and `\figurecite` commands
+
+### Fix
+
+- **base**: fix length
+
+### Refactor
+
+- **project**: move `.sty` files in `src` directory
+- **base**: include package xcolor always
+- **math**: rename `\vectwo` and `\vecthree` to `\vecc` and `\veccc`
+
 ## v1.1.1 (2023-07-31)
 
 ### Fix
