@@ -112,6 +112,7 @@
 	\setlength\marginparwidth{2cm}
 	\RequirePackage{titling}							% controls \maketitle. provides /thetitle, \theauthor, \thedate.
 }
+\RequirePackage{xcolor}
 
 
 % whether section starts a new page
@@ -177,7 +178,6 @@
 
 \ifet@compiletime									% compile time mark
 	\RequirePackage{eso-pic}
-	\RequirePackage{xcolor}
 	\RequirePackage{rotating}
 	\AddToShipoutPictureFG{
 		\put(8mm, 0){
@@ -195,7 +195,6 @@
 \ifet@titleauthorfoot								% note with title and author
 	\@ifclassloaded{beamer}{}{						% only if class is not beamer
 		\RequirePackage{eso-pic}
-		\RequirePackage{xcolor}
 		\RequirePackage{rotating}
 		\AddToShipoutPictureFG{
 			\put(2mm, 2mm){
