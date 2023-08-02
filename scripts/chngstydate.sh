@@ -3,7 +3,7 @@
 # PRE-BUMP hook
 # add git modifification date to all .sty files
 
-for f in $(find . -name "*.sty")
+for f in $(find . -name "*.sty" -or -name "*.cwl")
 do
 	if [[ $(git log -1 --pretty="format:%f" $f) == bump-version-* ]]
 	then
