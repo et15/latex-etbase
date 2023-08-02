@@ -145,6 +145,33 @@
 	\RequirePackage{caption}
 	\RequirePackage{subcaption}
 	\RequirePackage{float}							% improves floating and implements `H'
+	
+	\ifet@bib										% provide \captionsource and \figurecite (defaults to \autocite)
+	% from @egreg, edited (https://tex.stackexchange.com/a/251299/298916)
+<<<<<<< HEAD
+		\NewCommandCopy\figurecite\autocite			% can be replaced in document e.g. with \parencite
+		\NewDocumentCommand{\captionsource@format}{m}{
+			\unskip\ (Source:~\figurecite{#1})
+=======
+		\newcommand\figurecite\autocite				% can be replaced in document e.g. with \parencite
+		\NewDocumentCommand{\captionsource@format}{oom}{
+			\unskip\ (Source:~\IfNoValueTF{#1}
+			{\figurecite{#3}}
+			{\IfNoValueTF{#2}
+			{\figurecite[#1]{#3}}
+			{\figurecite[#1][#2]{#3}}})
+>>>>>>> be23223 (fix(base): define `\figurecite` with `\newcommand`)
+		}
+		\NewDocumentCommand{\captionsource}{omm}{
+			\IfNoValueTF{#1}
+			{% no leading optional argument
+				\caption[#2]{#2\captionsource@format{#3}}
+			}
+			{% leading optional argument
+				\caption[#1]{#2\captionsource@format{#3}}
+			}
+		}
+	\fi
 \fi
 \ifet@pkgsTables
 	\RequirePackage{booktabs}						%
