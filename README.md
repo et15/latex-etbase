@@ -23,3 +23,4 @@ Base package with routine to import templates
 
 ## Templates
 - `report`: Basic lab report
+- `beamer`: Presentation with `beamer` class
