@@ -118,8 +118,8 @@
 % whether section starts a new page
 % providing macros to enabe and disable pagebreak
 \let\sectionoriginal\section
-\newcommand\sectionenablepagebreak{\renewcommand\section\sectionoriginal}
-\newcommand\sectiondisablepagebreak{\renewcommand{\section}{\clearpage\sectionoriginal}}
+\newcommand\sectionenablepagebreak{\renewcommand{\section}{\clearpage\sectionoriginal}}
+\newcommand\sectiondisablepagebreak{\renewcommand\section\sectionoriginal}
 \ifet@secnewpage
 	\sectionenablepagebreak
 \fi
