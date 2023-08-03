@@ -110,3 +110,7 @@
 % === VECTORS ===
 \newcommand*{\vecc}[2]{\begin{pmatrix} #1 \\ #2 \end{pmatrix}}
 \newcommand*{\veccc}[3]{\begin{pmatrix} #1 \\ #2 \\ #3 \end{pmatrix}}
+
+
+% === CHEM ===
+\NewDocumentCommand\element{O{}O{}mO{}O{}}{\(\prescript{#2}{#1}{\mathrm{#3}}_{#4}^{#5}\)}

@@ -45,11 +45,9 @@
 #endif
 
 
-# === COMMANDS ===
+# === LAYOUT ===
 \sectionenablepagebreak
 \sectiondisablepagebreak
-
-\element[atomic number][mass]{element}
 
 # === CITING ===
 \figurecite{bibid}
@@ -63,3 +61,14 @@
 \captionsource[list caption]{caption}{bibid}
 \captionsource[list caption]{caption}[postnote]{bibid}
 \captionsource[list caption]{caption}[prenote][postnote]{bibid}
+
+# === CHEM ===
+\element{element}
+\element{element}[amount]
+\element{element}[amount][charge]
+\element[atomic number]{element}
+\element[atomic number]{element}[amount]
+\element[atomic number]{element}[amount][charge]
+\element[atomic number][mass]{element}
+\element[atomic number][mass]{element}[amount]
+\element[atomic number][mass]{element}[amount][charge]
