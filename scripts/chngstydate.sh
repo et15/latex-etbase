@@ -11,7 +11,16 @@ do
 	fi
 	d=$(git log -1 --pretty="format:%cs" $f)
 	d=${d//-/\/}
-	sed -i "2s|[0-9][0-9][0-9][0-9]/[0-9][0-9]\/[0-9][0-9]|$d|" $f
+	sed -i "2s|[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]|$d|" $f
 	git add $f
 	echo "$f: added git mofification date"
 done
+
+# add current date to README.md
+d=$(date +%Y/%m/%d)
+sed -i "s<\(|\s*version\s*|\s*\)[0-9][0-9][0-9][0-9]\/[0-9][0-9]\/[0-9][0-9]\(\s*|\)<\1$d\2<" README.md
+git add README.md
+echo "README.md: added git mofification date"
+
+# unset variable d
+unset d
