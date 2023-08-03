@@ -1,3 +1,17 @@
+## v1.2.1 (2023-08-03)
+
+### Feat
+
+- **base**: add `\captiontaken` with figure source syntax "{Taken} from [Ref]."
+
+### Fix
+
+- **base**: meanings of `\sectionenablepagebreak` and disable were switched
+
+### Refactor
+
+- **base**: change definition of `\element` using `\NewDocumentCommand` with {oomoo}
+
 ## v1.2.0 (2023-08-02)
 
 ### Feat
