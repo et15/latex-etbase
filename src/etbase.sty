@@ -148,20 +148,24 @@
 	
 	\ifet@bib										% provide \captionsource and \figurecite (defaults to \autocite)
 		\newcommand\figurecite\autocite				% can be replaced in document e.g. with \parencite
-		\NewDocumentCommand{\captionsource@format}{oom}{
-			\unskip\ (Source:~\IfNoValueTF{#1}
-			{\figurecite{#3}}
-			{\IfNoValueTF{#2}
-			{\figurecite[#1]{#3}}
-			{\figurecite[#1][#2]{#3}}})
-		}
+		
 		\NewDocumentCommand{\captionsource}{omoom}{
-			\caption[\IfNoValueTF{#1}{#2}{#1}]{#2\IfNoValueTF{#3}
-				{\captionsource@format{#5}}
+			\caption[\IfNoValueTF{#1}{#2}{#1}]{#2\unskip\ (Source:~\IfNoValueTF{#3}
+				{\figurecite{#5}}
 				{\IfNoValueTF{#4}
-					{\captionsource@format[#3]{#5}}
-					{\captionsource@format[#3][#4]{#5}}
-				}
+					{\figurecite[#3]{#5}}
+					{\figurecite[#3][#4]{#5}}
+				})
+			}
+		}
+		
+		\NewDocumentCommand{\captiontaken}{omoomO{Taken}}{
+			\caption[\IfNoValueTF{#1}{#2}{#1}]{#2\unskip\ #6 from~\IfNoValueTF{#3}
+				{\figurecite{#5}}
+				{\IfNoValueTF{#4}
+					{\figurecite[#3]{#5}}
+					{\figurecite[#3][#4]{#5}}
+				}.
 			}
 		}
 	\fi

@@ -15,33 +15,33 @@
 #include:bookmark
 
 #ifOption:math
-#include:etmath
+	#include:etmath
 #endif
 
 #ifOption:pkgsFigures
-#include:graphicx
-#include:wrapfig2
-#include:caption
-#include:subcaption
-#include:float
+	#include:graphicx
+	#include:wrapfig2
+	#include:caption
+	#include:subcaption
+	#include:float
 #endif
 
 #ifOption:pkgsTables
-#include:booktabs
-#include:tabularx
-#include:multirow
+	#include:booktabs
+	#include:tabularx
+	#include:multirow
 #endif
 
 #ifOption:compiletime
-#include:eso-pic
+	#include:eso-pic
 #endif
 
 #ifOption:titleauthorfoot
-#include:eso-pic
+	#include:eso-pic
 #endif
 
 #ifOption:watermark
-#include:draftwatermark
+	#include:draftwatermark
 #endif
 
 
@@ -50,17 +50,28 @@
 \sectiondisablepagebreak
 
 # === CITING ===
-\figurecite{bibid}
-\figurecite[postnote]{bibid}
-\figurecite[prenote][postnote]{bibid}
+#ifOption:pkgsFigures
+#ifOption:bib
+	\figurecite{bibid}
+	\figurecite[postnote]{bibid}
+	\figurecite[prenote][postnote]{bibid}
 
-\captionsource{caption}{bibid}
-\captionsource{caption}{bibid}
-\captionsource{caption}[postnote]{bibid}
-\captionsource{caption}[prenote][postnote]{bibid}
-\captionsource[list caption]{caption}{bibid}
-\captionsource[list caption]{caption}[postnote]{bibid}
-\captionsource[list caption]{caption}[prenote][postnote]{bibid}
+	\captionsource{caption}{bibid}
+	\captionsource{caption}[postnote]{bibid}
+	\captionsource{caption}[prenote][postnote]{bibid}
+	\captionsource[list caption]{caption}{bibid}
+	\captionsource[list caption]{caption}[postnote]{bibid}
+	\captionsource[list caption]{caption}[prenote][postnote]{bibid}
+
+	\captiontaken{caption}{bibid}
+	\captiontaken{caption}{bibid}["Taken" from]
+	\captiontaken{caption}[postnote]{bibid}
+	\captiontaken{caption}[prenote][postnote]{bibid}
+	\captiontaken[list caption]{caption}{bibid}
+	\captiontaken[list caption]{caption}[postnote]{bibid}
+	\captiontaken[list caption]{caption}[prenote][postnote]{bibid}
+#endif
+#endif
 
 # === CHEM ===
 \element{element}
