@@ -1,3 +1,9 @@
+## v1.3.0 (2023-12-01)
+
+### Feat
+
+- **math**: add siunitx locale switch `silocale` with default `DE`
+
 ## v1.2.2 (2023-12-01)
 
 ### Fix
