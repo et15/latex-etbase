@@ -29,6 +29,7 @@
 %  pdfinfo={}
 }
 % === LAYOUT ===
+\renewcommand*{\bibfont}{\small}
 % === BIBLIOGRAPHY ===
 \addbibresource{references.bib}
 
@@ -49,7 +50,10 @@
 
 
 % === TABLE of CONTENT (TOC) ===
-\tableofcontents
+\clearpage
+{\hypersetup{linkcolor=black}
+	\tableofcontents
+}
 \clearpage
 
 
@@ -61,8 +65,10 @@
 \sectiondisablepagebreak
 
 % LIST of FIGURES & TABLES
-\listoffigures
-\listoftables
+{\hypersetup{linkcolor=black}
+	\listoffigures
+	\listoftables
+}
 
 % REFERENCES
 \clearpage
@@ -71,8 +77,8 @@
 %	title={Bibliography}
 ]
 
-% TODOs
-\clearpage
-\listoftodos
+% TO DOs
+%\clearpage
+%\listoftodos
 
 \end{document}
