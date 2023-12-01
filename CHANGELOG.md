@@ -1,3 +1,10 @@
+## v1.2.2 (2023-12-01)
+
+### Fix
+
+- **example**: add missing file `REPORT_abstract.tex`
+- **example**: improve example, e.g. toc font black
+
 ## v1.2.1 (2023-08-03)
 
 ### Feat
