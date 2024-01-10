@@ -1,3 +1,9 @@
+## v1.3.2 (2024-01-10)
+
+### Fix
+
+- **math**: remove siunitx `sisetup` from package, add to example
+
 ## v1.3.1 (2024-01-10)
 
 ### Fix
