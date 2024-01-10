@@ -1,3 +1,9 @@
+## v1.3.1 (2024-01-10)
+
+### Fix
+
+- **report**: add option `tocbibind` for loading this package
+
 ## v1.3.0 (2023-12-01)
 
 ### Feat
