@@ -9,7 +9,7 @@
 
 
 % === MATH ===
-\RequirePackage{textgreek}							% write greek letters outside of math env, e.g. with \textalpha
+\RequirePackage{textgreek}								% write greek letters outside of math env, e.g. with \textalpha
 
 
 % === CODING ===
@@ -17,17 +17,17 @@
 
 
 % === LAYOUT ===
-\RequirePackage[shortlabels]{enumitem}						% more options for lists
-\RequirePackage[nottoc]{tocbibind}						% adds list of figures and tables to TOC
+\RequirePackage[shortlabels]{enumitem}					% more options for lists
+\ifet@tocbibind \RequirePackage[nottoc]{tocbibind} \fi	% adds list of figures and tables to TOC
 
 
 % === FIGURES ===
-\et@pkgsFigurestrue								% imports graphicx, wrapfig, caption, subcaption, float
+\et@pkgsFigurestrue										% imports graphicx, wrapfig, caption, subcaption, float
 \AtBeginDocument{\captionsetup{format=hang}}
 
 
 % === TABLES ===
-\et@pkgsTablestrue								% imports booktab, tabularx, multirow
+\et@pkgsTablestrue										% imports booktab, tabularx, multirow
 
 
 % === TOOLS ===
