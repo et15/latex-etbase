@@ -62,6 +62,7 @@
 
 % === LAYOUT ===
 \DeclareStringOption[a4paper]{papersize}
+\DeclareBoolOption{koma}
 \DeclareBoolOption{secnewpage}
 
 % === PREDEFINED PACKAGE SETS ===
@@ -101,20 +102,11 @@
 
 
 % === LAYOUT ===
-\@ifclassloaded{beamer}
-{\relax}
-{
-	\RequirePackage{geometry}							% set page layout
-	\geometry{
-		\et@papersize,
-		left   = 25mm,
-		right  = 25mm,
-		top    = 20mm,
-		bottom = 20mm
-	}
-	%\setlength\parindent{0pt}
-	\setlength\marginparwidth{2cm}
-	\RequirePackage{titling}							% controls \maketitle. provides /thetitle, \theauthor, \thedate.
+\ifet@koma
+	\KOMAoptions{\et@papersize}
+\fi
+\@ifclassloaded{beamer}{\relax}{					% if class is not `beamer`
+	\RequirePackage{titling}						% controls \maketitle. provides /thetitle, \theauthor, \thedate.
 }
 \RequirePackage{xcolor}
 
