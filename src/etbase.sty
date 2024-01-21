@@ -64,6 +64,9 @@
 \DeclareBoolOption{koma}
 \DeclareBoolOption{secnewpage}
 
+% === FONT & TYPESETTING ===
+\DeclareBoolOption[true]{fontspec}
+
 % === PREDEFINED PACKAGE SETS ===
 \DeclareBoolOption{pkgsFigures}
 \DeclareBoolOption{pkgsTables}
@@ -243,8 +246,10 @@
 % === FONT & TYPESETTING ===
 \RequirePackage{csquotes}							% typsetting quotes
 %\RequirePackage{microtype}
-\RequirePackage{fontspec}
-\defaultfontfeatures{Ligatures=TeX}
+\ifet@fontspec
+	\RequirePackage{fontspec}
+	\defaultfontfeatures{Ligatures=TeX}
+\fi
 
 
 % === HYPERREF ===
