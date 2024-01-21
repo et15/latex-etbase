@@ -15,7 +15,7 @@ Base package with routine to import templates
 
 | properties |                                                                                                                  |
 |------------|------------------------------------------------------------------------------------------------------------------|
-| version    | 2024/01/10                                                                                                       |
+| version    | 2024/01/21                                                                                                       |
 | author     | Erik Thiel                                                                                                       |
 | e-mail     | [erik.thiel@students.uni-mainz.de](mailto:erik.thiel@students.uni-mainz.de)                                      |
 | repo url   | [https://gitlab.rlp.net/erikthiel/latex-templates](https://gitlab.rlp.net/erikthiel/latex-templates)             |

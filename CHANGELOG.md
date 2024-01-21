@@ -1,3 +1,14 @@
+## v1.4.0 (2024-01-21)
+
+### Feat
+
+- **math**: add `centernot` package
+- **base**: add option to decide whether `fontspec` is loaded, default `true`
+- **base**: move `hyperref` options to preamble to avoid option clashes
+- **base**: also define figure cite commands when bib is false
+- **base**: remove `tocbibind` support, koma options shall be used
+- **class**: change to koma class
+
 ## v1.3.2 (2024-01-10)
 
 ### Fix
