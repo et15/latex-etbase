@@ -141,9 +141,12 @@
 	\RequirePackage{subcaption}
 	\RequirePackage{float}							% improves floating and implements `H'
 	
-	\ifet@bib										% provide \captionsource and \figurecite (defaults to \autocite)
+	\ifdefined\autocite								% provide \captionsource and \figurecite (defaults to \autocite)
 		\newcommand\figurecite\autocite				% can be replaced in document e.g. with \parencite
-		
+	\else
+		\newcommand\figurecite\cite
+	\fi
+
 		\NewDocumentCommand{\captionsource}{omoom}{
 			\caption[\IfNoValueTF{#1}{#2}{#1}]{#2\unskip\ (Source:~\IfNoValueTF{#3}
 				{\figurecite{#5}}
@@ -163,7 +166,6 @@
 				}.
 			}
 		}
-	\fi
 \fi
 \ifet@pkgsTables
 	\RequirePackage{booktabs}						%
