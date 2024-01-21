@@ -13,7 +13,8 @@
 \RequirePackage{amssymb}		
 \RequirePackage{siunitx}							% implements \SI for typsetting numbers uniformly and with units
 \RequirePackage[arrowdel]{physics}					% implements common physical terms and symbols
-\RequirePackage[\et@esvectstyle]{esvect}							% better vector arrows with automatic width
+\RequirePackage[\et@esvectstyle]{esvect}			% better vector arrows with automatic width
+\RequirePackage{centernot}							% negates math symbols
 
 
 
@@ -49,6 +50,8 @@
 
 \DeclareMathOperator{\bO}{\mathcal{O}}
 \DeclarePairedDelimiterXPP\BigO[1]{\mathcal{O}}{(}{)}{}{#1}
+
+\DeclareMathOperator{\notimplies}{\centernot\implies}
 
 \if\et@qedsymbol\relax\else							% qed symbol
 	\renewcommand\qedsymbol{\et@qedsymbol}
