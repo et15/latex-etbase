@@ -1,3 +1,9 @@
+## v1.4.1 (2024-01-23)
+
+### Refactor
+
+- **base**: remove `hypcap` since functionality is provided by ´caption´ package already
+
 ## v1.4.0 (2024-01-21)
 
 ### Feat
