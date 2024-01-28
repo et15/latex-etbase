@@ -1,3 +1,9 @@
+## v1.5.0 (2024-01-28)
+
+### Feat
+
+- **base**: enable package `mictrotype` import
+
 ## v1.4.1 (2024-01-23)
 
 ### Refactor
